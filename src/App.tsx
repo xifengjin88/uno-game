@@ -3,6 +3,7 @@ import { loadPlayer, clearPlayer } from "./lib/storage";
 import Home from "./screens/Home";
 import Lobby from "./screens/Lobby";
 import Game from "./screens/Game";
+import End from "./screens/End";
 
 type Session = { playerId: string; gameId: string; code: string };
 type Screen = "home" | "lobby" | "game" | "end";
@@ -54,11 +55,5 @@ export default function App() {
     );
   }
 
-  // Placeholder — replaced in Step 7 with <End />
-  return (
-    <div style={{ padding: 40, textAlign: "center" }}>
-      <h2 style={{ marginBottom: 16 }}>Game over!</h2>
-      <button onClick={handleLeft}>Back to home</button>
-    </div>
-  );
+  return <End onExit={handleLeft} />;
 }
